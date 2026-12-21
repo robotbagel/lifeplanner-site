@@ -1,11 +1,235 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-store="soon">
+<!-- data-store: "soon" while Lifeplanner 1.0 is not on sale. Set it to "live" the day Nathan says the app is out: the
+     official App Store badge (home/img/app-store-black.svg, Apple's artwork, unmodified) then appears in the hero and
+     under the plans. Apple licenses the badge only for apps on sale, so nothing links to the store before that. -->
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lifeplanner</title>
-<meta http-equiv="refresh" content="0; url=/app/">
-<link rel="canonical" href="https://app.periodbloom.com/app/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3EFE7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1517" media="(prefers-color-scheme: dark)">
+<title>Lifeplanner by Period Bloom: plan your day around how you feel</title>
+<meta name="description" content="Lifeplanner asks about your energy and focus, then plans your day around the answer. Today, Calendar, Tasks and an optional cycle layer, on iPhone and on the web.">
+<link rel="canonical" href="https://app.periodbloom.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://app.periodbloom.com/">
+<meta property="og:title" content="Lifeplanner: plan your day around how you feel">
+<meta property="og:description" content="Rate your energy and focus, see your free time and one good use for it. On iPhone and on the web.">
+<meta property="og:image" content="https://app.periodbloom.com/home/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/home/font/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home/landing.css">
+<script src="/home/boot.js"></script>
+<script type="module" src="/home/landing.js"></script>
 </head>
-<body><p><a href="/app/">Open Lifeplanner</a></p></body>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="bloom" viewBox="0 0 1024 1024">
+    <path class="petal p1" d="M512 134C677 276 635 384 545 483L512 468 479 483C389 384 347 276 512 134Z"/>
+    <path class="petal p2" d="M890 512C748 677 640 635 541 545L556 512 541 479C640 389 748 347 890 512Z"/>
+    <path class="petal p3" d="M512 890C347 748 389 640 479 541L512 556 545 541C635 640 677 748 512 890Z"/>
+    <path class="petal p4" d="M134 512C276 347 384 389 483 479L468 512 483 545C384 635 276 677 134 512Z"/>
+  </symbol>
+</svg>
+
+<header class="bar" data-bar>
+  <div class="bar-in">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#bloom"/></svg>
+      <span>Lifeplanner</span>
+    </a>
+    <div class="bar-end">
+      <button class="theme" type="button" data-theme-toggle aria-label="Use dark mode">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <a class="login" href="/app/">
+        <span data-login-word data-out="Log in" data-in="Open Lifeplanner">Log in</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 17 5-5-5-5M15 12H3M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <svg class="hero-bloom" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#bloom"/></svg>
+      <h1 id="hero-title" class="display">
+        <span class="line"><span>Plan your day</span></span>
+        <span class="line"><span>around how</span></span>
+        <span class="line"><span>you feel.</span></span>
+      </h1>
+      <p class="lede rise">Lifeplanner asks about your energy and focus each morning. Then it shows your free time and one good use for it.</p>
+      <div class="cta rise">
+        <div class="store-slot" data-store-slot></div>
+        <p class="soon">Coming soon to the App Store</p>
+        <a class="button" href="/app/">
+          <span data-login-word data-out="Log in on the web" data-in="Open Lifeplanner">Log in on the web</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <p class="terms rise">7 days free, then €6.99 a month or €49.99 a year.</p>
+    </div>
+    <div class="hero-stage">
+      <div class="pool" aria-hidden="true"></div>
+      <figure class="phone phone-back" aria-hidden="true">
+        <picture><source srcset="/home/img/phone-week.avif" type="image/avif"><img src="/home/img/phone-week.webp" width="640" height="1391" alt="" decoding="async"></picture>
+      </figure>
+      <figure class="phone phone-front">
+        <picture><source srcset="/home/img/phone-today.avif" type="image/avif"><img src="/home/img/phone-today.webp" width="640" height="1391" fetchpriority="high" alt="Today on iPhone: the week, energy 4 of 5 and focus 5 of 5, 2 hours 15 free with a suggestion, and what is on now and next."></picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="statement" aria-label="What Lifeplanner is for">
+    <div class="statement-pin">
+      <svg class="statement-bloom" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#bloom"/></svg>
+      <p class="statement-text" data-words>Some days you could clear the whole list. Some days one thing is enough. Lifeplanner asks which day it is.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="f-checkin">
+    <div class="band-text reveal">
+      <h2 id="f-checkin">It starts with how you feel.</h2>
+      <p>When the day begins, rate your energy and focus from one to five.</p>
+      <p>On a low morning Lifeplanner offers a lighter version of the plan or keeps a gap free.</p>
+      <p>On a focused morning it helps you get ahead.</p>
+      <div class="rating" aria-hidden="true">
+        <span class="rating-row"><b>Energy</b><i></i><i></i><i></i><i></i><i class="off"></i></span>
+        <span class="rating-row"><b>Focus</b><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+    </div>
+    <div class="band-art">
+      <figure class="phone tilt-l rise-in">
+        <picture><source srcset="/home/img/phone-suggestions.avif" type="image/avif"><img src="/home/img/phone-suggestions.webp" width="640" height="1391" loading="lazy" decoding="async" alt="Suggestions on iPhone: Friday looks busy, so Lifeplanner offers to draft the workshop intro at 11:15, with 45 minutes left before lunch."></picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band flip" aria-labelledby="f-talk">
+    <div class="band-text reveal">
+      <h2 id="f-talk">Type it the way you'd text a friend.</h2>
+      <p>Write “dentist Friday 9:30”, or say it out loud.</p>
+      <p>Lifeplanner finds the day and the time, gives it a length and shows you a draft.</p>
+      <p class="strong">It saves nothing until you tap Add it.</p>
+    </div>
+    <div class="band-art">
+      <div class="talk rise-in" data-talk role="img" aria-label="Talk or type in the Lifeplanner web app. Typed: dentist Friday 9:30. The draft: Dentist, Friday at 09:30, 60 minutes, with Add it and Cancel.">
+        <div class="talk-field"><svg class="talk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19v3M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span class="talk-typed" data-typed>dentist Friday 9:30</span><span class="caret"></span><span class="talk-read">Read it</span></div>
+        <div class="talk-draft" data-draft>
+          <span class="talk-check"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="talk-what"><b>Dentist</b><small>Friday at 09:30, 60 min</small></span>
+        </div>
+        <div class="talk-actions" data-actions><span class="talk-add">Add it</span><span class="talk-cancel">Cancel</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="f-week">
+    <div class="band-text reveal">
+      <h2 id="f-week">Your week fits on one screen.</h2>
+      <p>Switch between day, week and month, with the calendars on your iPhone beside your plans.</p>
+      <p>Tap any plan for better times this week, picked from how full each day is and your best hours.</p>
+    </div>
+    <div class="band-art fan">
+      <figure class="phone fan-back">
+        <picture><source srcset="/home/img/phone-month.avif" type="image/avif"><img src="/home/img/phone-month.webp" width="640" height="1391" loading="lazy" decoding="async" alt="The month view in Calendar, January 2027, with short plan names under each day."></picture>
+      </figure>
+      <figure class="phone fan-front">
+        <picture><source srcset="/home/img/phone-week.avif" type="image/avif"><img src="/home/img/phone-week.webp" width="640" height="1391" loading="lazy" decoding="async" alt="The week view in Calendar: Wednesday 13 January with fixed meetings, open stretches and Finish workshop slides now."></picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band flip" aria-labelledby="f-cycle">
+    <div class="band-text reveal">
+      <h2 id="f-cycle">Your cycle can help, if you want it to.</h2>
+      <p class="strong">Cycle tracking stays off until you turn it on.</p>
+      <p>Then My Cycle shows the days you log and the phases it estimates. Uncertain days stay blank.</p>
+      <p>A phase never moves a plan on its own. It can only add to a reason that is already there.</p>
+      <p class="fine">Estimates are not medical advice, a diagnosis or contraception.</p>
+    </div>
+    <div class="band-art">
+      <figure class="phone tilt-r rise-in">
+        <picture><source srcset="/home/img/phone-cycle.avif" type="image/avif"><img src="/home/img/phone-cycle.webp" width="640" height="1391" loading="lazy" decoding="async" alt="My Cycle: January 2027 with logged period days and estimated follicular and luteal phases. Next period expected around 2 February."></picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="both" aria-labelledby="both-title">
+    <div class="both-text reveal">
+      <h2 id="both-title">Open the same planner on your laptop.</h2>
+      <p>Sign in on your iPhone and at app.periodbloom.com, and both show the same planner.</p>
+      <p>Change something on one and it appears on the other.</p>
+      <p>You don't need an account to use Lifeplanner on your iPhone.</p>
+      <a class="button" href="/app/">
+        <span data-login-word data-out="Log in on the web" data-in="Open Lifeplanner">Log in on the web</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="both-art">
+      <figure class="browser">
+        <div class="browser-top" aria-hidden="true"><i></i><i></i><i></i><span>app.periodbloom.com</span></div>
+        <picture class="shot-light"><source srcset="/home/img/web-today-light.avif" type="image/avif"><img src="/home/img/web-today-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Lifeplanner in a web browser: Today with energy 4 of 5 and focus 5 of 5, six hours free, a suggestion to confirm venue numbers at 17:15, and now and next."></picture>
+        <picture class="shot-dark"><source srcset="/home/img/web-today-dark.avif" type="image/avif"><img src="/home/img/web-today-dark.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Lifeplanner in a web browser, dark mode: Today with energy 4 of 5 and focus 5 of 5, six hours free, a suggestion to confirm venue numbers at 17:15, and now and next."></picture>
+      </figure>
+      <figure class="phone both-phone" aria-hidden="true">
+        <picture><source srcset="/home/img/phone-today.avif" type="image/avif"><img src="/home/img/phone-today.webp" width="640" height="1391" loading="lazy" decoding="async" alt=""></picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="privacy" aria-labelledby="privacy-title">
+    <div class="privacy-in">
+      <h2 id="privacy-title" class="reveal">Your plans stay yours.</h2>
+      <ul class="facts">
+        <li class="reveal"><b>Without an account, everything stays on your iPhone.</b> Geshido and Period Bloom receive none of it.</li>
+        <li class="reveal"><b>With an account, your cycle and body notes go there only if you say yes.</b> Change your mind and the server deletes them.</li>
+        <li class="reveal"><b>Geshido keeps accounts on its own server in Belgium.</b> The server encrypts each record before it stores it.</li>
+        <li class="reveal"><b>Lifeplanner has no adverts and no trackers.</b> Export or delete everything whenever you like.</li>
+      </ul>
+      <a class="link reveal" href="/privacy/">Read the privacy policy<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </section>
+
+  <section class="plans" aria-labelledby="plans-title">
+    <h2 id="plans-title" class="reveal">Try it free for a week.</h2>
+    <div class="prices reveal">
+      <p class="price"><span class="amount">€6.99</span><span class="per">a month</span></p>
+      <p class="price"><span class="amount">€49.99</span><span class="per">a year, about €4.17 a month</span></p>
+    </div>
+    <p class="plans-note reveal"><b>Both plans start with 7 days free.</b> One plan covers the iPhone app and the web app.</p>
+    <p class="plans-fine reveal">Cancel in your App Store settings at least 24 hours before the plan renews.</p>
+    <div class="cta reveal">
+      <div class="store-slot" data-store-slot></div>
+      <p class="soon">Coming soon to the App Store</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="wordmark" aria-hidden="true">Lifeplanner</p>
+  <div class="foot-in">
+    <nav aria-label="Lifeplanner">
+      <a href="/app/"><span data-login-word data-out="Log in" data-in="Open Lifeplanner">Log in</span></a>
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="mailto:hello@geshido.now">hello@geshido.now</a>
+    </nav>
+    <p>Lifeplanner is made by Geshido CommV for Period Bloom.<br>Vaartkom 35 box 801, 3000 Leuven, Belgium<br>Company number 1041.522.157</p>
+  </div>
+</footer>
+
+<template id="store-badge">
+  <a class="store" href="https://apps.apple.com/app/id6849154404"><img src="/home/img/app-store-black.svg" width="150" height="50" alt="Download on the App Store"></a>
+</template>
+</body>
 </html>

@@ -1,0 +1,25 @@
+{
+  "project": "Lifeplanner landing page, app.periodbloom.com/",
+  "surface": "landing (promo) with a log-in entry for account holders",
+  "jtbd": "A woman who heard of Lifeplanner learns in one screen what it does, what it costs and how to get it; someone who already has an account reaches the web app in one tap.",
+  "validation_trace": [
+    "NotebookLM App Design Bible, 21 Dec 2026: Log in top right in the header (Jakob's law) and again beside the hero action; price and trial terms stated plainly and early; two or three story blocks before price or scroll fatigue sets in; keep native scrolling (no scroll-jacking), static reveals under prefers-reduced-motion, text never over busy art, transform and opacity only.",
+    "Nathan, 21 Dec 2026: hero promo page, Log in top right, the rest in the rhythm of the Ironhill-style grunks-tavern landing: simple, clean, animated, no AI writing.",
+    "Handoff facts list (HANDOFF-landing.md) and decisions 15 to 22: only stated facts, App Store badge off until the app is on sale."
+  ],
+  "tiers": {
+    "tier0_under_2s": ["Bloom mark + Lifeplanner", "headline: plan your day around how you feel", "one-line lede", "Log in (top right)", "the Today screen", "price and trial line"],
+    "tier1_scan": ["four feature bands with one heading each: check-in, talk or type, calendar, optional cycle", "phone and browser band", "privacy facts as four bold first sentences", "two prices side by side"],
+    "tier2_drill": ["privacy policy", "support", "the web app at /app/"]
+  },
+  "scent": {
+    "Log in": "/app/ (Open Lifeplanner when a session exists in this browser)",
+    "Read the privacy policy": "/privacy/",
+    "Support": "/support/",
+    "App Store badge": "https://apps.apple.com/app/id6849154404, only when html[data-store=live]"
+  },
+  "density": { "sections_before_price": 6, "mitigation": "price and trial line in the hero", "min_line_height": 1.45, "weights": [400, 600], "accent_hues": ["wine (action)", "lilac (lit object)"] },
+  "semantic": { "wine": "the one action and links", "lilac": "light, the lit object; never a status", "ink": "text" },
+  "states": { "signed_in": "Log in becomes Open Lifeplanner", "store_soon": "Coming soon to the App Store, no badge", "store_live": "official black badge", "reduced_motion": "every reveal shown, words filled, nothing moves", "no_js": "full content, words filled, Log in works", "no_scroll_timeline": "IntersectionObserver reveals once" },
+  "distinctiveness_budget": { "tier0": "restrained: plain sans text, wine pill, real screen", "chrome_and_motion": "expressive: the Bloom opens, statement fills word by word, screens rise into the light, the wordmark closes the page" }
+}
